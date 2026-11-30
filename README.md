@@ -21,7 +21,7 @@ Static site for www.aegiscomm.com.my. Plain HTML, one stylesheet, one small scri
 
 ## Editing copy
 
-1. Edit the fragment in `_src/pages/`. Each fragment starts with `title`, `description` and `path`, then `---`, then the page body.
+1. Edit the fragment in `_src/pages/`. Each fragment starts with `title`, `description` and `path`, then `---`, then the page body. An optional `robots: noindex, noimageindex` line keeps a page out of search engines and the sitemap (used on `people.html`; team photos also send a noindex header via `.htaccess`).
 2. Run the build:
 
 ```bash

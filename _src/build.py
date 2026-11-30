@@ -243,6 +243,7 @@ def split_hero_eyebrow(body):
 
 def wrap(meta, body, rel):
     path = meta["path"]
+    robots = f'<meta name="robots" content="{meta["robots"]}">\n' if meta.get("robots") else ""
     # cache-busting query from the asset mtimes, so browsers pick up CSS and JS changes after upload
     v = str(int(max(os.path.getmtime(os.path.join(ROOT, "assets", f)) for f in ("style.css", "site.js"))))
     canonical = SITE_URL + ("" if path == "index.html" else path)
@@ -258,7 +259,7 @@ def wrap(meta, body, rel):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{meta["title"]}</title>
 <meta name="description" content="{meta["description"]}">
-<link rel="canonical" href="{canonical}">
+{robots}<link rel="canonical" href="{canonical}">
 <meta name="theme-color" content="#0F172A">
 <script>if("scrollRestoration" in history)history.scrollRestoration="manual";</script>
 <meta property="og:type" content="website">
@@ -314,7 +315,8 @@ def build():
         for i in items:
             if i["scope"] == "*":
                 site_items.setdefault(i["k"], i)
-        pages.append(meta["path"])
+        if not meta.get("robots"):
+            pages.append(meta["path"])
         print("built", meta["path"])
     today = datetime.date.today().isoformat()
     urls = "".join(f"  <url><loc>{SITE_URL}{'' if p == 'index.html' else p}</loc><lastmod>{today}</lastmod></url>\n"
