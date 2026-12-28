@@ -99,6 +99,6 @@ Every data file starts with a PHP exit line and the folder has `Require all deni
 
 ## Known gaps
 
-- Team photos: drop square head-and-shoulders JPGs (at least 600px) into `assets/team/` named `jason-fong.jpg`, `aden-then.jpg`, `ryan-low.jpg`, `cherise-lai.jpg`, `wong-seng-chun.jpg`, `kelly-cheah.jpg`, `janice-lee.jpg`. The People page picks them up automatically; initials show until a file exists. Bio lines for the four executives are placeholders describing their role areas and should be confirmed.
+- Team photos: drop square head-and-shoulders JPGs (at least 600px) into `assets/team/` named `jason-fong.jpg`, `aden-then.jpg`, `ryan-low.jpg`, `cherise-lai.jpg`, `wong-seng-chun.jpg`, `janice-lee.jpg`. The People page picks them up automatically; initials show until a file exists. Bio lines for the four executives are placeholders describing their role areas and should be confirmed.
 - Phone numbers: the decks show 03-6413 0580 for both Executive Directors and 03-5023 1848 as the office line. Confirm which is current.
 - The Google Maps embed on the contact page needs an internet connection to render.
